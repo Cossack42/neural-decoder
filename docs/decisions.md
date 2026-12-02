@@ -13,6 +13,8 @@ One entry per choice, newest last. Each has the reason and the alternative rejec
 | 7 | 2026-10-05 | Keep both arrays (M1 and S1) and drop channels firing under 0.5 Hz | Simplest start; M1 only is a planned experiment | M1 only | To revisit |
 | 8 | 2026-10-05 | Write the core signal chain and fixed-point maths by hand; use AI for plumbing and review | I need to be able to explain and defend every layer | AI-written core | Adopted |
 | 9 | 2026-10-08 | Trunk-based repo: commit straight to `main`, with lint and tests run on every push | One person, small codebase; the checks are the gate | Branches and pull requests | Adopted |
+| 10 | 2026-11-19 | Drop the first n_lags - 1 rows of the lagged features instead of padding them | Those rows have no full history, so any filled-in values would be made up (a padded zero means silence, a real neural state) and the model would learn from them. Losing 9 rows out of thousands costs almost nothing | Padding with zeros, or filling with the mean or a regression estimate | Adopted |
+| 11 | 2026-11-19 | Trim Y to match the lagged features in a separate helper, not inside `make_lagged` | `make_lagged` only takes X, and keeping the alignment in its own function means it can be tested on its own | Trimming Y inside `make_lagged` | Adopted |
 
 ## How to add an entry
 
