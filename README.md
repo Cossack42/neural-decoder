@@ -2,7 +2,7 @@
 
 Decoding cursor velocity from motor cortex spikes, first offline in Python, then in real time in fixed-point C on the RISC-V cores of a Raspberry Pi Pico 2.
 
-**Status:** week 1 of 22. Offline phase. Data loading and binning done; first decoder baseline is next.
+**Status:** week 2, counting from the restart on 23 Nov 2026. Offline phase. Data loading and binning done; lagged features, R² and data splits studied; `make_lagged` and the ridge baseline are next.
 
 ![Spike raster and cursor velocity](figures/indy_20160407_02_raster.png)
 
@@ -37,6 +37,7 @@ The full list, with the commit behind each number, is in [docs/results.md](docs/
 | [docs/log/](docs/log/) | One entry per week: done, numbers, what broke, what I learned |
 | [docs/sessions.md](docs/sessions.md) | Three lines per working session |
 | [docs/questions.md](docs/questions.md) | Open questions and parked ideas |
+| [docs/notes/](docs/notes/) | Handwritten study notes, scanned to PDF |
 
 ## Set up and reproduce
 
