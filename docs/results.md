@@ -8,6 +8,7 @@ Every headline number, with the commit that produced it. The README table is cop
 | 2026-10-05 | Data | Channels kept (firing above 0.5 Hz) | 141 of 192 | `python/load_sabes.py` |
 | 2026-10-05 | Data | Bins | 16,355 at 50 ms | `python/load_sabes.py` |
 | 2026-10-05 | Data | Mean firing rate | 18.9 Hz per channel | `python/load_sabes.py` |
+| 2026-12-02 | Ridge | Test R², 10-bin causal window, λ = 5000 | 0.554 (vx), 0.623 (vy) | `python/ridge.py` |
 
 ## Rules
 

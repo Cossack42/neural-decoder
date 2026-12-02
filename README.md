@@ -15,6 +15,7 @@ An implanted brain-computer interface has to detect spikes and decode intent on 
 | Date | Stage | Metric | Value |
 |---|---|---|---|
 | 2026-10-05 | Data | Session `indy_20160407_02` | 818 s, 141 of 192 channels kept, 16,355 bins at 50 ms, 18.9 Hz mean rate |
+| 2026-12-02 | Ridge | Test R², 10-bin causal window, λ = 5000 | 0.554 (vx), 0.623 (vy) |
 
 The full list, with the commit behind each number, is in [docs/results.md](docs/results.md).
 

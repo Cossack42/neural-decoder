@@ -15,6 +15,9 @@ One entry per choice, newest last. Each has the reason and the alternative rejec
 | 9 | 2026-10-08 | Trunk-based repo: commit straight to `main`, with lint and tests run on every push | One person, small codebase; the checks are the gate | Branches and pull requests | Adopted |
 | 10 | 2026-11-19 | Drop the first n_lags - 1 rows of the lagged features instead of padding them | Those rows have no full history, so any filled-in values would be made up (a padded zero means silence, a real neural state) and the model would learn from them. Losing 9 rows out of thousands costs almost nothing | Padding with zeros, or filling with the mean or a regression estimate | Adopted |
 | 11 | 2026-11-19 | Trim Y to match the lagged features in a separate helper, not inside `make_lagged` | `make_lagged` only takes X, and keeping the alignment in its own function means it can be tested on its own | Trimming Y inside `make_lagged` | Adopted |
+| 12 | 2026-12-02 | Nested chronological split: last 20% test, last 20% of the rest validation (64/16/20) | Time series must keep their order, or neighbouring bins leak across the split. Validation and test sit next to each other, so they are as alike as the recording allows | Shuffled split; flat 80/10/10 | Adopted |
+| 13 | 2026-12-02 | Standardise X with train statistics only, `ddof=1`, and set a zero standard deviation to 1. Y is not standardised | Val and test must not influence the scaling. A zero-variance column would divide by zero. Y stays in mm/s so R² and predictions are in real units | Statistics from all the data; `ddof=0` | Adopted |
+| 14 | 2026-12-02 | Ridge λ = 5000, chosen on validation from {0.1, 1, 10, 100, 1000, 5000, 10000} | Highest mean validation R² over vx and vy, and not at the edge of the grid | λ = 1000, best of the first grid, which topped out at its edge | To revisit |
 
 ## How to add an entry
 
